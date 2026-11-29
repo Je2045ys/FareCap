@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/button"
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
@@ -22,9 +21,6 @@ export function SignUp() {
           <CardDescription>
             Enter your email below to create an account 
           </CardDescription>
-          {/* <CardAction>
-            <Button variant="link">Sign Up</Button>
-          </CardAction> */}
         </CardHeader>
         <CardContent>
           <form>
@@ -41,12 +37,6 @@ export function SignUp() {
               <div className="grid gap-2">
                 <div className="flex items-center">
                   <Label htmlFor="password-spacing">Password</Label>
-                  {/* <a
-                    href="#"
-                    className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
-                  >
-                    Forgot your password?
-                  </a> */}
                 </div>
                 <Input id="password-spacing" type="password" required />
               </div>
