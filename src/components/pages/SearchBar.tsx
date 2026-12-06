@@ -3,27 +3,27 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group"
-import { DatePickerDemo } from "./ui/date-picker"
+import { DatePickerDemo } from "../ui/date-picker"
 import { BudgetInput } from "./BudgetInput"
-import { Checkbox } from "./ui/checkbox"
+import { Checkbox } from "../ui/checkbox"
 import { Selection } from "./Select"
 import { TravellerSelector } from "./Travellers"
-import { Button } from "./ui/button"
+import { Button } from "../ui/button"
 
 
 export function SearchBar () {
     return (
-        <div>
-            <div className="flex items-center gap-4 px-50 mt-15">
-                <div>
-                    <InputGroup className="relative flex items-center w-60">
+        <main className="mx-auto w-full max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                <div className="min-w-0">
+                    <InputGroup className="relative flex w-full items-center">
                         <InputGroupInput id="floating-destination"
                                         type="destination"
                                         placeholder=""
                                         className="peer" />
 
                         <label
-                            htmlFor="floating-destination"
+                            htmlFor="floating-arrival"
                             className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 rounded-4xl bg-transparent px-2 py-0.5 text-sm text-muted-foreground transition-all duration-200
                             peer-focus:bg-background
                             peer-[:not(:placeholder-shown)]:bg-background
@@ -37,9 +37,9 @@ export function SearchBar () {
                         </InputGroupAddon>
                     </InputGroup>
                 </div>
-                <div>
-                    <InputGroup className="flex items-center w-60">
-                        <InputGroupInput id="floating-destination"
+                <div className="min-w-0">
+                    <InputGroup className="relative flex w-full items-center">
+                        <InputGroupInput id="floating-arrival"
                                         type="destination"
                                         placeholder=""
                                         className="peer" />
@@ -60,48 +60,48 @@ export function SearchBar () {
                     </InputGroup>
                 </div>
 
-                <div className="w-41 shrink-0">
-                    <DatePickerDemo placeholder = "Departure date"/>
+                <div className="min-w-0">
+                    <DatePickerDemo placeholder="Departure date"/>
                 </div>
 
-                <div className="w-41 shrink-0">
+                <div className="min-w-0">
                     <DatePickerDemo placeholder="Return Date"/>
                 </div>
 
-                <div className="w-40">
+                <div className="min-w-0">
                     <BudgetInput/>
                 </div>
                 
             </div>
 
-            <div className="flex items-center gap-22 px-50 pt-5">
-                <div className="flex items-center gap-2">
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <div className="flex items-center gap-2 text-sm">
                     <Checkbox />
                     <span>Add a nearby airport</span>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 text-sm">
                     <Checkbox />
                     <span>Add a nearby airport</span>
                 </div>
 
-                <div>
+                <div className="w-full sm:w-auto">
                     <Selection/>
                 </div>
 
-                <div>
+                <div className="w-full sm:w-auto">
                     <TravellerSelector/>
                 </div>
             </div>
 
-            <div className="px-50 pt-5 flex items-center">
-                <Checkbox/> <span className="pl-2">Direct flights</span>
+            <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <label className="flex items-center gap-2 text-sm"><Checkbox/> <span>Direct flights</span></label>
 
-                <div className="pl-207">
-                    <Button type='button' className='pl-5 pr-5 hover:grey-800 cursor-pointer'>Search</Button>
+                <div>
+                    <Button type='button' className='w-full cursor-pointer px-5 sm:w-auto'>Search</Button>
                 </div>
             </div>
-        </div>
+        </main>
         
         
     )

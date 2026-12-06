@@ -16,6 +16,7 @@ import {
 export function DatePickerDemo({ placeholder }: { placeholder: string }) {
   const [date, setDate] = React.useState<Date>()
   const [open, setOpen] = React.useState(false)
+  const inputId = React.useId()
 
   const isFloating = open || Boolean(date)
 
@@ -25,7 +26,7 @@ export function DatePickerDemo({ placeholder }: { placeholder: string }) {
         <PopoverTrigger
           render={
             <Button
-              id="floating-date"
+              id={inputId}
               variant="outline"
               data-empty={!date}
               data-open={open}
@@ -58,7 +59,7 @@ export function DatePickerDemo({ placeholder }: { placeholder: string }) {
 
       {}
       <label
-        htmlFor="floating-date"
+        htmlFor={inputId}
         data-floating={isFloating}
         data-open={open}
         className="pointer-events-none absolute rounded-4xl left-9 top-1/2 -translate-y-1/2 bg-background px-1 text-sm text-muted-foreground transition-all duration-200

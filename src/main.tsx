@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { createBrowserRouter, RouterProvider } from "react-router"
-import { Login } from './components/Login.tsx'
-import { SignUp } from './components/Signup.tsx'
+import { Login } from './components/pages/Login.tsx'
+import { SignUp } from './components/pages/Signup.tsx'
 
 const router = createBrowserRouter([
   {

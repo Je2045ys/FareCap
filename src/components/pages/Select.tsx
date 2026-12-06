@@ -6,7 +6,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../components/ui/select"
+} from "../ui/select"
 
 const items = [
   { label: "One-way", value: "one-way" },
@@ -20,7 +20,7 @@ export function Selection() {
         <Select items={items}
                 value={selection}
                 onValueChange={setSelection}>
-        <SelectTrigger className="w-[180px]">
+        <SelectTrigger className="w-full sm:w-[180px]">
             <SelectValue placeholder="..."/>
         </SelectTrigger>
         <SelectContent>
