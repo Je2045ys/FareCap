@@ -62,7 +62,7 @@ export function TravellerSelector() {
         <div className="flex items-center justify-between">
           <div>
             <div className="text-sm font-bold">Adults</div>
-            <div className="text-xs text-muted-foreground">Aged 18+</div>
+            <div className="text-xs text-muted-foreground">(18+)</div>
           </div>
           <div className="flex items-center gap-3">
             <Button
@@ -88,11 +88,10 @@ export function TravellerSelector() {
           </div>
         </div>
 
-
         <div className="flex items-center justify-between">
           <div>
             <div className="text-sm font-bold">Children</div>
-            <div className="text-xs text-muted-foreground">Aged 0 to 17</div>
+            <div className="text-xs text-muted-foreground">(0-17)</div>
           </div>
           <div className="flex items-center gap-3">
             <Button
@@ -118,14 +117,18 @@ export function TravellerSelector() {
           </div>
         </div>
 
+        
 
-        <Button
-          type="button"
-          className="w-full rounded-xl cursor-pointer font-semibold text-white hover:grey-800"
-          onClick={() => setOpen(false)}
-        >
-          Apply
-        </Button>
+        <div className="flex justify-end">
+            <Button
+              type="button"
+              className="w-full sm:w-auto cursor-pointer font-semibold text-white hover:grey-800"
+              onClick={() => setOpen(false)}
+            >
+              Close
+            </Button>
+        </div>
+        
       </PopoverContent>
     </Popover>
   )

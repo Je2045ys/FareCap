@@ -92,7 +92,11 @@ export function MultiCitySearch() {
                 )
             })}
 
-            <Button type="button" variant="outline" onClick={addFlight}>
+            <Button 
+                type="button" 
+                variant="outline" 
+                onClick={addFlight}
+            >
                 Add another flight
             </Button>
         </div>
