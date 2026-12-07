@@ -11,7 +11,6 @@ export function TravellerSelector() {
   const [open, setOpen] = React.useState(false)
   const [cabin, setCabin] = React.useState("Economy")
   const [adults, setAdults] = React.useState(1)
-  const [youths, setYouths] = React.useState(0)
   const [children, setChildren] = React.useState(0)
 
   const totalTravellers = adults + children
