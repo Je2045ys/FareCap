@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { format } from "date-fns"
+import { format, startOfDay } from "date-fns"
 import { Calendar as CalendarIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -13,8 +13,21 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 
-export function DatePickerDemo({ placeholder }: { placeholder: string }) {
-  const [date, setDate] = React.useState<Date>()
+type DatePickerProps = {
+  placeholder: string,
+  date?: Date,
+  onSelect: (date: Date | undefined) => void,
+  minDate?: Date,
+  disabled?: boolean
+}
+
+export function DatePickerDemo({ 
+  placeholder,
+  date,
+  onSelect,
+  minDate,
+  disabled = false 
+}: DatePickerProps) {
   const [open, setOpen] = React.useState(false)
   const inputId = React.useId()
 
@@ -24,10 +37,12 @@ export function DatePickerDemo({ placeholder }: { placeholder: string }) {
     <div className="relative w-full">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
+          disabled={disabled}
           render={
             <Button
               id={inputId}
               variant="outline"
+              disabled={disabled}
               data-empty={!date}
               data-open={open}
               className={cn(
@@ -49,8 +64,12 @@ export function DatePickerDemo({ placeholder }: { placeholder: string }) {
           <Calendar
             mode="single"
             selected={date}
+            defaultMonth={date || minDate}
+            disabled={(day) => 
+              minDate ? startOfDay(day) < startOfDay(minDate) : false
+            }
             onSelect={(selectedDate) => {
-              setDate(selectedDate)
+              onSelect(selectedDate)
               setOpen(false)
             }}
           />

@@ -14,12 +14,16 @@ const items = [
   { label: "Multi-city", value: "multi-city" },
 ]
 
-export function Selection() {
-    const [selection, setSelection] = useState<string | null>("return")
+type SelectionProps = {
+    value: string | null,
+    onValueChange: (value: string | null) => void
+}
+
+export function Selection({value, onValueChange} : SelectionProps) {
     return (
         <Select items={items}
-                value={selection}
-                onValueChange={setSelection}>
+                value={value}
+                onValueChange={onValueChange}>
         <SelectTrigger className="w-full sm:w-[180px]">
             <SelectValue placeholder="..."/>
         </SelectTrigger>
