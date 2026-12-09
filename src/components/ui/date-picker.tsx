@@ -46,7 +46,7 @@ export function DatePickerDemo({
               data-empty={!date}
               data-open={open}
               className={cn(
-                "w-full min-w-0 justify-start overflow-hidden bg-background text-left font-normal hover:bg-background",
+                "w-full min-w-0 justify-start overflow-hidden bg-background text-left font-normal hover:bg-background disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 disabled:hover:bg-muted",
                 open && "border-primary ring-1 ring-primary"
               )}
             />
@@ -81,8 +81,9 @@ export function DatePickerDemo({
         htmlFor={inputId}
         data-floating={isFloating}
         data-open={open}
-        className="pointer-events-none absolute rounded-4xl left-9 top-1/2 -translate-y-1/2 bg-background px-1 text-sm text-muted-foreground transition-all duration-200
+        className="pointer-events-none absolute rounded-4xl left-9 top-1/2 -translate-y-1/2 bg-transparent px-1 text-sm text-muted-foreground transition-all duration-200
           data-[floating=true]:left-3 data-[floating=true]:top-0 data-[floating=true]:text-xs
+          data-[floating=true]:bg-background
           data-[open=true]:text-primary"
       >
         {placeholder}

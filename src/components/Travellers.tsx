@@ -23,7 +23,7 @@ export function TravellerSelector() {
           <button
             type="button"
             data-open={open}
-            className={`relative flex h-9 w-full items-center rounded-4xl border border-input bg-input/30 px-3 text-left text-sm transition-all focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:w-62 ${
+            className={`relative flex h-9 w-full items-center rounded-4xl border border-input bg-background px-3 text-left text-sm transition-all focus-visible:border-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary sm:w-62 ${
               open ? "border-primary ring-1 ring-primary" : ""
             }`}
           />
