@@ -8,11 +8,15 @@ import { SignUp } from './components/pages/Signup'
 
 function App() {
   const [authView, setAuthView] = useState<'login' | 'signup' | null>(null)
+  const [searchBarVersion, setSearchBarVersion] = useState(0)
 
   return (
     <>
-      <Navbar onLoginClick={() => setAuthView('login')} />
-      <SearchBar/>
+      <Navbar
+        onLoginClick={() => setAuthView('login')}
+        onHomeClick={() => setSearchBarVersion((version) => version + 1)}
+      />
+      <SearchBar key={searchBarVersion} />
       {authView === 'login' && (
         <Login
           onClose={() => setAuthView(null)}
