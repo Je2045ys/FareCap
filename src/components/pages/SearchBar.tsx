@@ -1,18 +1,14 @@
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group"
 import { DatePickerDemo } from "../ui/date-picker"
-import { BudgetInput } from "./BudgetInput"
+import { BudgetInput } from "../BudgetInput"
 import { Checkbox } from "../ui/checkbox"
-import { Selection } from "./Select"
-import { TravellerSelector } from "./Travellers"
+import { Selection } from "../TripType"
+import { TravellerSelector } from "../Travellers"
 import { Button } from "../ui/button"
+import { AirportAutocomplete } from "../AirportAutocomplete"
 import { addDays, startOfDay } from "date-fns"
 import * as React from "react"
 import { useState } from "react"
-import { MultiCitySearch } from "./MultiCitySearch"
+import { MultiCitySearch } from "../MultiCitySearch"
 
 
 export function SearchBar () {
@@ -49,48 +45,10 @@ export function SearchBar () {
             ) : (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                     <div className="min-w-0">
-                        <InputGroup className="relative flex w-full items-center">
-                            <InputGroupInput id="floating-destination"
-                                            type="destination"
-                                            placeholder=""
-                                            className="peer" />
-
-                            <label
-                                htmlFor="floating-arrival"
-                                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 rounded-4xl bg-transparent px-2 py-0.5 text-sm text-muted-foreground transition-all duration-200
-                                peer-focus:bg-background
-                                peer-[:not(:placeholder-shown)]:bg-background
-                                peer-focus:top-0
-                                peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-xs"
-                            >
-                                Departing from
-                            </label>
-                            <InputGroupAddon>
-                        
-                            </InputGroupAddon>
-                        </InputGroup>
+                        <AirportAutocomplete placeholder="Departing from" />
                     </div>
                     <div className="min-w-0">
-                        <InputGroup className="relative flex w-full items-center">
-                            <InputGroupInput id="floating-arrival"
-                                            type="destination"
-                                            placeholder=""
-                                            className="peer" />
-
-                            <label
-                                htmlFor="floating-destination"
-                                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 rounded-4xl bg-transparent px-2 py-0.5 text-sm text-muted-foreground transition-all duration-200
-                                peer-focus:bg-background
-                                peer-[:not(:placeholder-shown)]:bg-background
-                                peer-focus:top-0
-                                peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-xs"
-                            >
-                                Arriving in
-                            </label>
-                            <InputGroupAddon>
-                        
-                            </InputGroupAddon>
-                        </InputGroup>
+                        <AirportAutocomplete placeholder="Arriving in" />
                     </div>
 
                     <div className="min-w-0">

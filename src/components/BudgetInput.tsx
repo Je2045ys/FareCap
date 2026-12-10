@@ -1,4 +1,4 @@
-import { Input } from "../ui/input"
+import { Input } from "./ui/input"
 
 export function BudgetInput() {
   return (
@@ -11,8 +11,8 @@ export function BudgetInput() {
       />
       <label
         htmlFor="floating-budget"
-        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 rounded-4xl bg-transparent px-2 py-0.5 text-sm text-muted-foreground transition-all
-          peer-focus:bg-background peer-focus:top-0 peer-focus:text-xs
+        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 rounded-4xl bg-transparent px-1 text-sm text-muted-foreground transition-all duration-200
+          peer-focus:top-0 peer-focus:bg-background peer-focus:text-primary peer-focus:text-xs
           peer-[:not(:placeholder-shown)]:bg-background
           peer-[:not(:placeholder-shown)]:top-0
           peer-[:not(:placeholder-shown)]:text-xs"

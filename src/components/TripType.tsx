@@ -5,7 +5,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../ui/select"
+} from "./ui/select"
 
 const items = [
   { label: "One-way", value: "one-way" },
