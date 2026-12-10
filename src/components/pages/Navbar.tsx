@@ -7,6 +7,7 @@ import {
 import { Button } from '../ui/button'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '../ui/select'
 import { useState } from 'react'
+import { useNavigate } from 'react-router'
 
 const currencies = [
     {value: "CAD", label: "CAD - C$"},
@@ -15,13 +16,22 @@ const currencies = [
     {value: "GBP", label: "GBP - £"},
 ]
 
-export function Navbar({ onLoginClick }: { onLoginClick: () => void }) {
+type NavbarProps = {
+    onLoginClick: () => void
+    onHomeClick: () => void
+}
+
+export function Navbar({ onLoginClick, onHomeClick }: NavbarProps) {
     const [currency, setCurrency] = useState<string | null>("CAD")
+    const navigate = useNavigate()
     return (
         <header className='mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 pt-6 sm:px-6 lg:px-8'>
-            <h2 className="text-3xl font-bold cursor-pointer">
+            <button className="text-3xl font-bold cursor-pointer" onClick={() => {
+                navigate('/')
+                onHomeClick()
+            }}>
                 FareCap
-            </h2>
+            </button>
 
             <div className='flex items-center gap-2 sm:gap-4'>
                 <Select value={currency}
