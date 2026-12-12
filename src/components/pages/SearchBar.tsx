@@ -11,7 +11,7 @@ import { useState } from "react"
 import { MultiCitySearch } from "../MultiCitySearch"
 
 
-export function SearchBar () {
+export function SearchBar({ onSearch }: { onSearch: () => void }) {
     const today = React.useMemo(() => startOfDay(new Date()), [])
 
     const [departureDate, setDepartureDate] = useState<Date | undefined>(undefined)
@@ -112,7 +112,7 @@ export function SearchBar () {
                 )}
 
                 <div>
-                    <Button type='button' className='w-full cursor-pointer px-5 sm:w-auto'>Search</Button>
+                    <Button type='button' onClick={onSearch} className='w-full cursor-pointer px-5 sm:w-auto'>Search</Button>
                 </div>
             </div>
         </main>
